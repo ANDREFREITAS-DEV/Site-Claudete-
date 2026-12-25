@@ -1,0 +1,32 @@
+---
+const temas = [
+  { nome: 'Ansiedade', texto: 'Quando a cabeça não desliga, o sono fica leve e tudo parece urgente. Na terapia, você olha com calma para o que dispara a ansiedade e encontra outras formas de responder a ela.' },
+  { nome: 'Terapia de casal', texto: 'Quando a conversa vira sempre a mesma briga, ou vira silêncio. As sessões abrem espaço para os dois falarem, se escutarem e decidirem juntos os próximos passos.' },
+  { nome: 'Alta performance', texto: 'Quando a cobrança por resultado começa a custar caro. O trabalho é ganhar clareza para decidir e cuidar dos seus objetivos sem deixar você de lado.' },
+];
+---
+
+<section class="ajudo" id="como-ajudo">
+  <div class="largura">
+    <h2>Como posso ajudar</h2>
+    <div>
+      {temas.map((tema) => <article><h3>{tema.nome}</h3><p>{tema.texto}</p></article>)}
+      <p class="outro">Não se encontrou em nenhum destes? Mande uma mensagem mesmo assim. O primeiro contato serve para isso.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ajudo { padding: 72px 0; }
+  article { padding: 28px 0; border-top: 1px solid var(--linha); }
+  h2 { margin-bottom: 28px; }
+  h3 { font-size: 28px; }
+  p { margin-top: 10px; max-width: 620px; }
+  .outro { margin: 0; padding-top: 28px; border-top: 1px solid var(--linha); color: var(--suave); max-width: none; }
+  @media (min-width: 940px) {
+    .ajudo { padding: 112px 0; }
+    .largura { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 48px; }
+    article { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr); gap: 32px; padding: 34px 0; }
+    p { margin-top: 2px; }
+  }
+</style>

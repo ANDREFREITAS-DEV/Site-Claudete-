@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Abertura from '../componentes/Abertura.astro';
+import BarraCelular from '../componentes/BarraCelular.astro';
+import Cabecalho from '../componentes/Cabecalho.astro';
+import ComoAjudo from '../componentes/ComoAjudo.astro';
+import ComoFunciona from '../componentes/ComoFunciona.astro';
+import Confianca from '../componentes/Confianca.astro';
+import Contato from '../componentes/Contato.astro';
+import Duvidas from '../componentes/Duvidas.astro';
+import Lugares from '../componentes/Lugares.astro';
+import Rodape from '../componentes/Rodape.astro';
+import Sobre from '../componentes/Sobre.astro';
+import { dados } from '../dados';
+---
+
+<Base
+  titulo={`Terapeuta em ${dados.cidade} e online | ${dados.nome}`}
+  descricao={`Terapia para ansiedade, casal e alta performance com ${dados.nome}. Presencial em ${dados.cidade} e online. Agende pelo WhatsApp.`}
+>
+  <Cabecalho />
+  <main>
+    <Abertura />
+    <Confianca />
+    <ComoAjudo />
+    <ComoFunciona />
+    <Lugares />
+    <Sobre />
+    <Duvidas />
+    <Contato />
+  </main>
+  <Rodape />
+  <BarraCelular />
+</Base>

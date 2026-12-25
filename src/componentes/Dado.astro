@@ -1,0 +1,9 @@
+---
+// Mostra um campo de src/dados.ts. Vazio, vira um aviso que só existe na
+// prévia: a versão final não é gerada com campo vazio.
+import { avisos, dados, type Campo } from '../dados';
+interface Props { campo: Campo }
+const { campo } = Astro.props;
+---
+
+{dados[campo] ?? <span class="aviso">{avisos[campo] ?? 'A preencher'}</span>}

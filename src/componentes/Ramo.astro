@@ -1,0 +1,16 @@
+---
+// Ramo de bambu em traço fino, inspirado na planta da foto da Claudete.
+const folhas = [
+  [52, 330, -152, 1], [66, 268, -28, 1.1], [82, 214, -158, 0.95], [96, 172, -34, 1.15],
+  [118, 122, -150, 0.85], [130, 98, -40, 1], [158, 54, -112, 0.8], [160, 50, -52, 0.85], [160, 52, -8, 0.7],
+];
+---
+
+<svg class="ramo" viewBox="-60 -40 330 460" aria-hidden="true" focusable="false">
+  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 415C48 300 84 150 160 50" />
+    {folhas.map(([x, y, giro, escala]) => (
+      <path transform={`translate(${x} ${y}) rotate(${giro}) scale(${escala})`} d="M0 0C22-17 62-17 98 0 62 13 22 12 0 0ZM8 0C34-3 58-3 80-1" />
+    ))}
+  </g>
+</svg>

@@ -1,0 +1,45 @@
+---
+import { dados } from '../dados';
+import Dado from './Dado.astro';
+---
+
+<section class="funciona" id="como-funciona">
+  <div class="largura">
+    <h2>Como funciona</h2>
+    <ol>
+      <li>
+        <svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 56V34" /><path class="folha" d="M30 36C20 30 20 18 30 8c10 10 10 22 0 28Z" /></svg>
+        <h3>Primeiro contato</h3>
+        <p>Você manda uma mensagem pelo WhatsApp. Vocês combinam o dia, o horário e se vai ser presencial ou online.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 56V26" /><path class="folha" d="M30 28C22 22 22 12 30 4c8 8 8 18 0 24Z" /><path class="folha" d="M30 46C16 46 8 40 5 29c13 0 22 6 25 17Z" /></svg>
+        <h3>Primeira sessão</h3>
+        <p>É o momento de contar o que trouxe você até aqui, no seu ritmo. Não precisa preparar nada nem saber por onde começar.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 56V26" /><path class="folha" d="M30 28C22 22 22 12 30 4c8 8 8 18 0 24Z" /><path class="folha" d="M30 44C16 44 8 38 5 27c13 0 22 6 25 17Z" /><path class="folha" d="M30 50c14 0 22-6 25-17-13 0-22 6-25 17Z" /></svg>
+        <h3>Continuidade</h3>
+        <p>O caminho é combinado com você e revisto ao longo das sessões. <Dado campo="duracao" /></p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<style>
+  .funciona { background: var(--salvia-clara); padding: 72px 0; }
+  ol { list-style: none; margin-top: 36px; }
+  li { position: relative; padding: 0 0 36px 84px; }
+  li:last-child { padding-bottom: 0; }
+  li:not(:last-child)::before { content: ''; position: absolute; left: 29px; top: 60px; bottom: 0; border-left: 2px solid var(--salvia-escura); }
+  svg { position: absolute; left: 0; top: 0; width: 60px; height: 60px; fill: none; stroke: var(--salvia-escura); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .folha { fill: var(--creme); }
+  h3 { font-size: 26px; }
+  p { margin-top: 8px; }
+  @media (min-width: 940px) {
+    .funciona { padding: 104px 0; }
+    ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px; margin-top: 56px; }
+    li { padding: 88px 0 0; }
+    li:not(:last-child)::before { left: 72px; right: -44px; top: 55px; bottom: auto; border-left: 0; border-top: 2px solid var(--salvia-escura); }
+  }
+</style>

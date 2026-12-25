@@ -1,0 +1,43 @@
+---
+import type { Campo } from '../dados';
+import Dado from './Dado.astro';
+const prontas = [
+  ['Como sei se é hora de procurar terapia?', 'Não existe um momento certo nem um sofrimento pequeno demais. Se algo está pesando, se repete ou atrapalha o seu dia, já é motivo para conversar.'],
+  ['Preciso saber o que dizer na primeira sessão?', 'Não. Você pode começar por qualquer ponto, até dizendo que não sabe por onde começar.'],
+  ['Presencial ou online: como escolher?', 'Pense em onde você se sente mais à vontade. O presencial tira você da rotina por um tempo. O online evita o deslocamento e funciona para quem mora em outra cidade.'],
+  ['A terapia substitui o médico ou os meus remédios?', 'Não. Se você faz tratamento médico, continue com ele. Mudanças em remédios são sempre com o seu médico.'],
+];
+const dela: [string, Campo][] = [
+  ['O que eu contar fica em sigilo?', 'sigilo'],
+  ['Você atende a partir de que idade?', 'idades'],
+  ['Como é o pagamento?', 'pagamento'],
+  ['E se eu precisar remarcar?', 'remarcacao'],
+];
+---
+
+<section class="duvidas" id="duvidas">
+  <div class="largura">
+    <h2>Dúvidas frequentes</h2>
+    <div>
+      {prontas.map(([pergunta, resposta], i) => <details open={i === 0}><summary>{pergunta}</summary><p>{resposta}</p></details>)}
+      {dela.map(([pergunta, campo]) => <details><summary>{pergunta}</summary><p><Dado campo={campo} /></p></details>)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .duvidas { padding: 72px 0; }
+  h2 { margin-bottom: 24px; }
+  details { border-top: 1px solid var(--linha); }
+  details:last-child { border-bottom: 1px solid var(--linha); }
+  summary { position: relative; display: block; padding: 20px 44px 20px 0; font: 600 21px/1.3 var(--serifa); cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ''; position: absolute; right: 8px; top: 26px; width: 10px; height: 10px; border: solid var(--salvia-escura); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+  details[open] summary::after { top: 31px; transform: rotate(225deg); }
+  details p { padding: 0 44px 24px 0; }
+  @media (min-width: 940px) {
+    .duvidas { padding: 112px 0; }
+    .largura { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 48px; }
+    summary { font-size: 23px; }
+  }
+</style>

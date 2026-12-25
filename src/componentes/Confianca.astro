@@ -1,0 +1,29 @@
+---
+import { dados } from '../dados';
+import Dado from './Dado.astro';
+---
+
+<section class="confianca" aria-label="Informações rápidas">
+  <ul class="largura">
+    <li><strong>Formação</strong><span><Dado campo="formacao" /></span></li>
+    <li><strong>Presencial e online</strong><span>Em {dados.cidade} ou de onde você estiver.</span></li>
+    <li><strong>Quem já passou por aqui</strong><span><a href={dados.avaliacoes} target="_blank" rel="noopener">Veja as avaliações no Google</a></span></li>
+  </ul>
+</section>
+
+<style>
+  .confianca { background: var(--areia); }
+  ul { list-style: none; padding-top: 12px; padding-bottom: 12px; }
+  li { padding: 18px 0; }
+  li + li { border-top: 1px solid var(--linha); }
+  strong { display: block; font: 600 21px/1.25 var(--serifa); }
+  span { display: block; margin-top: 4px; }
+  a { display: inline-block; padding: 8px 0; }
+  @media (min-width: 940px) {
+    ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-top: 34px; padding-bottom: 34px; }
+    li { padding: 4px 36px; }
+    li:first-child { padding-left: 0; }
+    li + li { border-top: 0; border-left: 1px solid var(--linha); }
+    a { padding: 0; }
+  }
+</style>

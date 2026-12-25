@@ -1,0 +1,45 @@
+---
+import { dados } from '../dados';
+import BotaoWhatsapp from './BotaoWhatsapp.astro';
+import Dado from './Dado.astro';
+import Ramo from './Ramo.astro';
+---
+
+<section class="contato" id="contato">
+  <div class="largura">
+    <div>
+      <h2>Vamos conversar?</h2>
+      <p class="apoio">Mande uma mensagem e pergunte o que quiser antes de marcar.</p>
+      <div class="acao"><BotaoWhatsapp /></div>
+      <dl>
+        <div><dt>WhatsApp</dt><dd>{dados.whatsappVisivel}</dd></div>
+        <div><dt>E-mail</dt><dd><a href={`mailto:${dados.email}`}>{dados.email}</a></dd></div>
+        <div><dt>Horário</dt><dd><Dado campo="horario" /></dd></div>
+        <div><dt>Onde</dt><dd>{dados.cidade} e online</dd></div>
+      </dl>
+    </div>
+    <Ramo />
+  </div>
+</section>
+
+<style>
+  .contato { background: var(--salvia-clara); padding: 72px 0; overflow: hidden; }
+  .contato :global(.ramo) { display: none; }
+  .apoio { margin-top: 14px; font-size: 20px; }
+  .acao { margin-top: 26px; }
+  dl { margin-top: 40px; }
+  dl > div { padding: 14px 0; border-top: 1px solid var(--linha-verde); }
+  dt { font-weight: 700; }
+  dd { margin: 0; overflow-wrap: anywhere; }
+  dd a { display: inline-block; padding: 6px 0; }
+  @media (min-width: 940px) {
+    .contato { padding: 112px 0; }
+    .contato > div { position: relative; }
+    .contato > div > div { max-width: 760px; }
+    h2 { font-size: 56px; }
+    dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
+  }
+  @media (min-width: 1200px) {
+    .contato :global(.ramo) { display: block; position: absolute; right: 24px; bottom: -150px; width: 400px; height: 558px; color: var(--salvia-escura); }
+  }
+</style>

@@ -1,0 +1,12 @@
+---
+import BotaoWhatsapp from './BotaoWhatsapp.astro';
+---
+
+<div class="barra" data-barra hidden><BotaoWhatsapp /></div>
+
+<style>
+  .barra { position: fixed; left: 0; right: 0; bottom: 0; z-index: 4; padding: 10px 20px calc(10px + env(safe-area-inset-bottom, 0px)); background: var(--creme); border-top: 1px solid var(--linha); }
+  .barra[hidden] { display: none; }
+  .barra :global(.botao) { width: 100%; }
+  @media (min-width: 940px) { .barra { display: none; } }
+</style>

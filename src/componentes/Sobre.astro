@@ -1,0 +1,32 @@
+---
+import { dados } from '../dados';
+import Dado from './Dado.astro';
+import Logo from './Logo.astro';
+---
+
+<section class="sobre" id="sobre">
+  <div class="largura">
+    <Logo />
+    <div>
+      <h2>Sobre a Claudete</h2>
+      <p class="destaque">Meu trabalho é ajudar pessoas a se reconectarem consigo mesmas e atravessarem desafios com mais clareza e leveza.</p>
+      <p>Sou {dados.nome}, terapeuta focada no cuidado emocional e no desenvolvimento humano.</p>
+      <p><Dado campo="historia" /></p>
+      <p>Para ampliar esse cuidado no dia a dia, desenvolvi o <a href={dados.aplicativo} target="_blank" rel="noopener">Pausa Interna</a>, um aplicativo de reflexão e presença. Ele não substitui a terapia.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sobre { background: var(--areia); padding: 72px 0; }
+  .largura > :global(svg) { width: 128px; height: 134px; color: var(--terracota); margin-bottom: 20px; }
+  .destaque { font: 500 27px/1.35 var(--serifa); margin-top: 20px; }
+  p { margin-top: 18px; }
+  @media (min-width: 940px) {
+    .sobre { padding: 112px 0; }
+    .largura { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 48px; align-items: center; }
+    .largura > :global(svg) { width: 300px; height: 315px; margin: 0; }
+    .destaque { font-size: 36px; }
+    p:not(.destaque) { max-width: 640px; }
+  }
+</style>

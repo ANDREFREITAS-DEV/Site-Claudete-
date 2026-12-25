@@ -1,0 +1,4 @@
+/* Gelasio tem as medidas da Georgia; Carlito, as da Calibri. */
+@font-face { font-family: 'Gelasio'; font-weight: 400 700; font-display: swap; src: url('@fontsource-variable/gelasio/files/gelasio-latin-wght-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Carlito'; font-weight: 400; font-display: swap; src: url('@fontsource/carlito/files/carlito-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Carlito'; font-weight: 700; font-display: swap; src: url('@fontsource/carlito/files/carlito-latin-700-normal.woff2') format('woff2'); }

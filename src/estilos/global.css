@@ -1,0 +1,44 @@
+:root {
+  color-scheme: light;
+  --creme: #FAF5EC;
+  --areia: #F1E6D6;
+  --terracota: #9C4A2F;
+  --terracota-forte: #7E3A23;
+  --salvia-clara: #E3E9DD;
+  --salvia-escura: #4C6350;
+  --grafite: #2F2E2B;
+  --suave: #5B5852;
+  --linha: #D9CCB8;
+  --linha-verde: #BAC6B1;
+  --serifa: 'Gelasio', Georgia, serif;
+  --texto: 'Carlito', Calibri, 'Segoe UI', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--creme); color: var(--grafite); font: 400 19px/1.55 var(--texto); }
+h1, h2, h3, p, ul, ol, dl { margin: 0; padding: 0; }
+h1, h2, h3 { font-family: var(--serifa); font-weight: 600; line-height: 1.12; text-wrap: balance; }
+h2 { font-size: 34px; }
+p { text-wrap: pretty; }
+a { color: var(--salvia-escura); text-underline-offset: 3px; }
+.largura { max-width: 1200px; margin-inline: auto; padding-inline: 20px; }
+:focus-visible { outline: 3px solid var(--salvia-escura); outline-offset: 3px; border-radius: 4px; }
+footer :focus-visible { outline-color: var(--creme); }
+
+.botao { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 8px 28px; border-radius: 28px; background: var(--terracota); color: #FFFFFF; font-weight: 700; font-size: 19px; line-height: 1.2; text-decoration: none; }
+.botao:hover { background: var(--terracota-forte); }
+.botao:focus-visible { border-radius: 28px; }
+.botao svg { width: 26px; height: 26px; flex: none; }
+
+/* Só existe na prévia, no lugar de um campo vazio de src/dados.ts. */
+.aviso { display: inline-block; padding: 2px 10px; border: 1.5px dashed var(--terracota); border-radius: 6px; background: #FFFFFF; color: var(--terracota); font-size: 17px; }
+
+@media (min-width: 940px) {
+  h2 { font-size: 46px; }
+  .largura { padding-inline: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
