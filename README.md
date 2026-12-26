@@ -13,14 +13,13 @@ npm run dev
 
 ## Gerar o site
 
-- `npm run build`: versão final, na pasta `dist`. Só é gerada com todos os campos de `src/dados.ts` preenchidos.
-- `npm run build:previa`: versão de conferência.
+`npm run build` gera a versão final na pasta `dist`.
 
 ## Onde mudar cada coisa
 
 | O que | Onde |
 |---|---|
-| Telefone, e-mail, redes, cidade e respostas | `src/dados.ts` |
+| Telefone, e-mail, redes, cidade e história dela | `src/dados.ts` |
 | Textos da página inicial | `src/componentes/` |
 | Lista de temas (Ansiedade, Casal, Alta performance) | `src/temas.ts` |
 | Textos das outras páginas | `src/pages/`, uma pasta por endereço |

@@ -2,7 +2,6 @@
 import { Image } from 'astro:assets';
 import Bloco from '../../componentes/Bloco.astro';
 import Chamada from '../../componentes/Chamada.astro';
-import Dado from '../../componentes/Dado.astro';
 import TopoInterno from '../../componentes/TopoInterno.astro';
 import { cidade, dados, endereco } from '../../dados';
 import foto from '../../fotos/claudete.png';
@@ -18,7 +17,7 @@ import Interna from '../../layouts/Interna.astro';
   </TopoInterno>
 
   <Bloco titulo="Minha história">
-    <p><Dado campo="historia" /></p>
+    <p>{dados.historia}</p>
   </Bloco>
 
   <Bloco titulo="Como eu trabalho">

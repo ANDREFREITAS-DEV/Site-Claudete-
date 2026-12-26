@@ -1,13 +1,6 @@
 // Todas as informações que aparecem no site ficam aqui.
-//
-// Um campo com null ainda vai ser preenchido. A versão final
-// (npm run build) só é gerada quando não houver nenhum null.
-// Na prévia (npm run build:previa), o arquivo local previa/dados.json,
-// que não vai para o repositório, pode completar esses campos.
 
-type Texto = string | null;
-
-const base = {
+export const dados = {
   nome: 'Claudete Soares',
   profissao: 'Terapeuta',
   whatsapp: '5518996007466',
@@ -22,27 +15,12 @@ const base = {
   facebook: 'https://www.facebook.com/share/1D6MHxtxcw/',
   aplicativo: 'https://pausa-interna.vercel.app/',
 
-  historia: null as Texto,
-  rua: null as Texto,
-  bairro: null as Texto,
-  cep: null as Texto,
-  perfilGoogle: null as Texto,
+  historia: 'Sempre tive prazer e amor em ajudar as pessoas. Nesta profissão me sinto realizada e muito feliz, ajudando cada pessoa a destravar a mente.',
+  rua: 'Rua Alexandre Salomão, 719',
+  bairro: 'Vila Passarelli',
+  cep: '16900-075',
+  perfilGoogle: 'https://www.google.com/maps/place/Claudete+Soares+Terapeuta/data=!4m2!3m1!1s0x0:0x6d2735282f84ce9',
 };
-
-export type Campo = keyof typeof base;
-interface Previa { dados: Partial<typeof base>; avisos: Partial<Record<Campo, string>> }
-
-const modoPrevia = import.meta.env.MODE === 'previa' || import.meta.env.DEV;
-const arquivos = import.meta.glob<Previa>('../previa/dados.json', { eager: true, import: 'default' });
-const previa = modoPrevia ? Object.values(arquivos)[0] : undefined;
-
-export const dados = { ...base, ...previa?.dados };
-export const avisos = previa?.avisos ?? {};
-
-const vazios = Object.entries(dados).filter(([, valor]) => valor === null).map(([campo]) => campo);
-if (!modoPrevia && vazios.length > 0) {
-  throw new Error(`Preencha em src/dados.ts antes de publicar: ${vazios.join(', ')}`);
-}
 
 export const cidade = `${dados.municipio} (${dados.uf})`;
 export const endereco = `${dados.rua}, ${dados.bairro}`;

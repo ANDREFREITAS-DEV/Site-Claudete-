@@ -33,9 +33,6 @@ main:focus { outline: none; }
 .botao:focus-visible { border-radius: 28px; }
 .botao svg { width: 26px; height: 26px; flex: none; }
 
-/* Só existe na prévia, no lugar de um campo vazio de src/dados.ts. */
-.aviso { display: inline-block; padding: 2px 10px; border: 1.5px dashed var(--terracota); border-radius: 6px; background: #FFFFFF; color: var(--terracota); font-size: 17px; }
-
 /* No celular, a barra fixa não cobre o item que recebeu o foco. */
 @media (max-width: 939px) { html { scroll-padding-bottom: 96px; } }
 @media (min-width: 940px) {
