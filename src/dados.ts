@@ -13,6 +13,8 @@ const base = {
   whatsapp: '5518996007466',
   whatsappVisivel: '(18) 99600-7466',
   cidade: 'Andradina (SP)',
+  horario: 'Segunda a sexta, das 8h às 16h30',
+  plataforma: 'Por WhatsApp, Google Meet ou Zoom.',
   mensagem: 'Olá, Claudete. Vim pelo site e gostaria de saber sobre horários.',
   email: 'claudetesoaressp@gmail.com',
   instagram: 'https://www.instagram.com/terapeuta_claudete_soares',
@@ -21,8 +23,6 @@ const base = {
 
   historia: null as Texto,
   endereco: null as Texto,
-  horario: null as Texto,
-  plataforma: null as Texto,
   avaliacoes: null as Texto,
 };
 
