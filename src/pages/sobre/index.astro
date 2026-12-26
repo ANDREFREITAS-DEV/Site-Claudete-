@@ -14,7 +14,7 @@ import Interna from '../../layouts/Interna.astro';
   descricao={`Conheça ${dados.nome}, terapeuta em ${cidade} e online: como trabalha, onde atende e o que você pode esperar das sessões.`}
 >
   <TopoInterno titulo={`Sou ${dados.nome}`} apoio="Terapeuta focada no cuidado emocional e no desenvolvimento humano.">
-    <Image src={foto} alt={`${dados.nome}, terapeuta`} widths={[420, 640, 960]} sizes="(min-width: 940px) 540px, 100vw" format="webp" quality={80} loading="eager" class="retrato" />
+    <Image src={foto} alt={`${dados.nome}, terapeuta`} widths={[420, 640, 960]} sizes="(min-width: 940px) 400px, 100vw" format="webp" quality={80} loading="eager" class="retrato" />
   </TopoInterno>
 
   <Bloco titulo="Minha história">
@@ -44,6 +44,5 @@ import Interna from '../../layouts/Interna.astro';
 </Interna>
 
 <style is:global>
-  .desenho .retrato { height: 380px !important; object-fit: cover; object-position: 50% 0; }
-  @media (min-width: 940px) { .desenho .retrato { height: 480px !important; } }
+  .desenho .retrato { max-width: 400px; margin-inline: auto; }
 </style>
