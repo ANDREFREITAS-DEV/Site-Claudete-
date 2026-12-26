@@ -1,0 +1,42 @@
+---
+import Bloco from '../../componentes/Bloco.astro';
+import TopoInterno from '../../componentes/TopoInterno.astro';
+import { dados } from '../../dados';
+import Interna from '../../layouts/Interna.astro';
+---
+
+<Interna titulo={`Política de privacidade | ${dados.nome}`} descricao={`Como o site de ${dados.nome} trata os seus dados.`}>
+  <TopoInterno titulo="Política de privacidade" apoio="Em resumo: este site não pede cadastro, não tem formulário e não usa cookies." botao={false} />
+
+  <Bloco titulo="Quem cuida dos seus dados">
+    <p>{dados.nome}, terapeuta em {dados.cidade}. Para qualquer assunto sobre privacidade, escreva para <a href={`mailto:${dados.email}`}>{dados.email}</a>.</p>
+  </Bloco>
+
+  <Bloco titulo="Quando você visita o site">
+    <p>O site não guarda informações sobre você. O serviço que o mantém no ar pode registrar dados técnicos, como o endereço de internet e o horário do acesso, por segurança.</p>
+  </Bloco>
+
+  <Bloco titulo="Quando você manda uma mensagem">
+    <p>Ao falar pelo WhatsApp ou por e-mail, você informa seu contato e o que decidir escrever. Isso é usado só para responder e combinar o atendimento. Não é vendido nem usado para propaganda.</p>
+    <p>Informações sobre saúde e emoções merecem cuidado extra. Prefira contar os detalhes na sessão, e não por mensagem.</p>
+    <p>O WhatsApp e o e-mail são serviços de outras empresas, com regras próprias de privacidade.</p>
+  </Bloco>
+
+  <Bloco titulo="Menores de 18 anos">
+    <p>O atendimento é a partir dos 14 anos. Para quem tem menos de 18, é preciso a autorização do responsável, que pode fazer o contato.</p>
+  </Bloco>
+
+  <Bloco titulo="Links para outros sites">
+    <p>O site leva para o WhatsApp, o Google, o Instagram, o Facebook e o aplicativo Pausa Interna. Ao abrir um deles, valem as regras daquele serviço.</p>
+  </Bloco>
+
+  <Bloco titulo="Seus direitos">
+    <p>A Lei Geral de Proteção de Dados garante que você possa saber quais dados seus existem, corrigir, pedir uma cópia ou pedir que sejam apagados. Basta escrever para o e-mail acima. Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).</p>
+    <p>Atualizada em 26 de dezembro de 2026.</p>
+  </Bloco>
+  <div class="fim"></div>
+</Interna>
+
+<style>
+  .fim { height: 88px; }
+</style>

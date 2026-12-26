@@ -1,0 +1,41 @@
+---
+import Bloco from '../../componentes/Bloco.astro';
+import Chamada from '../../componentes/Chamada.astro';
+import DesenhoPoltronas from '../../componentes/DesenhoPoltronas.astro';
+import TopoInterno from '../../componentes/TopoInterno.astro';
+import { dados } from '../../dados';
+import Interna from '../../layouts/Interna.astro';
+---
+
+<Interna
+  titulo={`Terapia de casal em ${dados.cidade} e online | ${dados.nome}`}
+  descricao={`Um espaço para os dois falarem e se escutarem. Terapia de casal com ${dados.nome}, presencial em ${dados.cidade} e online.`}
+>
+  <TopoInterno titulo="Terapia de casal" apoio="Um espaço para os dois falarem, se escutarem e decidirem juntos o que vem depois."><DesenhoPoltronas /></TopoInterno>
+
+  <Bloco titulo="Quando a conversa trava">
+    <p>Casais procuram terapia em momentos muito diferentes. Alguns sinais aparecem com frequência:</p>
+    <ul>
+      <li>A mesma discussão volta, com outro assunto.</li>
+      <li>Um fala e o outro se fecha.</li>
+      <li>A confiança foi abalada e vocês não sabem como seguir.</li>
+      <li>A rotina, os filhos ou o dinheiro tomaram o lugar do casal.</li>
+      <li>Vocês estão bem, mas têm uma decisão grande pela frente.</li>
+    </ul>
+  </Bloco>
+
+  <Bloco titulo="Como são as sessões">
+    <p>Os dois têm espaço para falar, e ninguém está ali para ser julgado. Meu papel não é dizer quem tem razão. É ajudar vocês a enxergar o que se repete e a dizer o que ainda não conseguiram dizer.</p>
+    <p>A terapia não decide por vocês se devem continuar juntos. Ela ajuda a tomar essa decisão com mais clareza e respeito, seja qual for.</p>
+  </Bloco>
+
+  <Bloco titulo="E se só um de nós quiser vir?">
+    <p>É comum um dos dois ter mais dúvida no começo. Mande uma mensagem contando a situação, e vemos juntos por onde começar.</p>
+  </Bloco>
+
+  <Bloco titulo="Se existe violência ou medo">
+    <p>A terapia de casal não é o caminho quando há agressão, ameaça ou controle. Nesse caso, a segurança vem primeiro. Ligue <a href="tel:180">180</a>, a Central de Atendimento à Mulher: é grátis e funciona 24 horas. Em perigo imediato, ligue <a href="tel:190">190</a>, a polícia.</p>
+  </Bloco>
+
+  <Chamada titulo="Vamos marcar uma primeira conversa?" apoio="Um de vocês pode mandar a mensagem. O horário é combinado com os dois." />
+</Interna>

@@ -12,25 +12,18 @@ const base = {
   profissao: 'Terapeuta',
   whatsapp: '5518996007466',
   whatsappVisivel: '(18) 99600-7466',
+  cidade: 'Andradina (SP)',
   mensagem: 'Olá, Claudete. Vim pelo site e gostaria de saber sobre horários.',
   email: 'claudetesoaressp@gmail.com',
   instagram: 'https://www.instagram.com/terapeuta_claudete_soares',
   facebook: 'https://www.facebook.com/share/1D6MHxtxcw/',
   aplicativo: 'https://pausa-interna.vercel.app/',
 
-  cidade: null as Texto,
-  avaliacoes: null as Texto,
-  registro: null as Texto,
-  formacao: null as Texto,
   historia: null as Texto,
   endereco: null as Texto,
   horario: null as Texto,
   plataforma: null as Texto,
-  duracao: null as Texto,
-  sigilo: null as Texto,
-  idades: null as Texto,
-  pagamento: null as Texto,
-  remarcacao: null as Texto,
+  avaliacoes: null as Texto,
 };
 
 export type Campo = keyof typeof base;

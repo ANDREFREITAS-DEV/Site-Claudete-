@@ -13,4 +13,4 @@ const olheiro = new IntersectionObserver((itens) => {
   for (const i of itens) i.isIntersecting ? naTela.add(i.target) : naTela.delete(i.target);
   barra.hidden = naTela.size > 0;
 });
-document.querySelectorAll('[data-botao-inicial], #contato').forEach((e) => olheiro.observe(e));
+document.querySelectorAll('[data-tem-agendar]').forEach((e) => olheiro.observe(e));

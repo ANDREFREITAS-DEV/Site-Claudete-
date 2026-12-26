@@ -5,7 +5,7 @@ import Dado from './Dado.astro';
 import Ramo from './Ramo.astro';
 ---
 
-<section class="contato" id="contato">
+<section class="contato" id="contato" data-tem-agendar>
   <div class="largura">
     <div>
       <h2>Vamos conversar?</h2>
@@ -15,7 +15,7 @@ import Ramo from './Ramo.astro';
         <div><dt>WhatsApp</dt><dd>{dados.whatsappVisivel}</dd></div>
         <div><dt>E-mail</dt><dd><a href={`mailto:${dados.email}`}>{dados.email}</a></dd></div>
         <div><dt>Horário</dt><dd><Dado campo="horario" /></dd></div>
-        <div><dt>Onde</dt><dd>{dados.cidade} e online</dd></div>
+        <div><dt>Onde</dt><dd><Dado campo="endereco" />, {dados.cidade}, e online</dd></div>
       </dl>
     </div>
     <Ramo />

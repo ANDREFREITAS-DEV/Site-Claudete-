@@ -1,0 +1,38 @@
+---
+import Bloco from '../../componentes/Bloco.astro';
+import Chamada from '../../componentes/Chamada.astro';
+import DesenhoCaminho from '../../componentes/DesenhoCaminho.astro';
+import TopoInterno from '../../componentes/TopoInterno.astro';
+import { dados } from '../../dados';
+import Interna from '../../layouts/Interna.astro';
+---
+
+<Interna
+  titulo={`Terapia de alta performance em ${dados.cidade} e online | ${dados.nome}`}
+  descricao={`Clareza para decidir e fôlego para sustentar seus objetivos. Terapia de alta performance com ${dados.nome}, em ${dados.cidade} e online.`}
+>
+  <TopoInterno titulo="Terapia de alta performance" apoio="Para quem entrega muito, se cobra mais ainda e quer continuar sem se perder no caminho."><DesenhoCaminho /></TopoInterno>
+
+  <Bloco titulo="Quando render começa a pesar">
+    <p>Dar conta de tudo pode esconder um custo alto. Veja se algo aqui é familiar:</p>
+    <ul>
+      <li>Você descansa com culpa.</li>
+      <li>Uma conquista mal chega e já vira a próxima cobrança.</li>
+      <li>Decisões simples travam por medo de errar.</li>
+      <li>O trabalho vai bem, mas a casa, o sono ou a saúde não.</li>
+      <li>Você sabe o que quer, mas sempre para no mesmo ponto.</li>
+    </ul>
+  </Bloco>
+
+  <Bloco titulo="Como é o trabalho">
+    <p>Começamos pelo que você quer alcançar e pelo que tem atrapalhado. A conversa passa pelas cobranças que você carrega, pela forma como decide e pelos limites que tem deixado de lado.</p>
+    <p>Alta performance, aqui, não é fazer mais a qualquer preço. É escolher com clareza onde colocar a sua energia e conseguir sustentar essa escolha.</p>
+  </Bloco>
+
+  <Bloco titulo="O que esperar">
+    <p>Não existe fórmula pronta nem resultado garantido. O que existe é um espaço regular para pensar com calma, testar mudanças e rever o que não serviu.</p>
+    <p>Se o cansaço é extremo ou vem com sintomas no corpo, procure também um médico.</p>
+  </Bloco>
+
+  <Chamada titulo="Qual é o próximo passo para você?" apoio="Mande uma mensagem e conte, em poucas palavras, o que você busca." />
+</Interna>

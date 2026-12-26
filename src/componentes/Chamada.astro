@@ -1,0 +1,37 @@
+---
+import { temas } from '../temas';
+import BotaoWhatsapp from './BotaoWhatsapp.astro';
+interface Props { titulo: string; apoio: string }
+const { titulo, apoio } = Astro.props;
+const outros = [...temas, { nome: 'Atendimento online', endereco: '/atendimento-online/' }].filter((t) => t.endereco !== Astro.url.pathname);
+---
+
+<section class="chamada" data-tem-agendar>
+  <div class="largura">
+    <div>
+      <h2>{titulo}</h2>
+      <p>{apoio}</p>
+      <div class="acao"><BotaoWhatsapp /></div>
+    </div>
+    <nav aria-label="Outros assuntos">
+      <h3>Veja também</h3>
+      <ul>{outros.map((t) => <li><a href={t.endereco}>{t.nome}</a></li>)}</ul>
+    </nav>
+  </div>
+</section>
+
+<style>
+  .chamada { margin-top: 72px; background: var(--areia); padding: 64px 0; }
+  p { margin-top: 12px; font-size: 20px; }
+  .acao { margin-top: 26px; }
+  nav { margin-top: 48px; }
+  h3 { font-size: 22px; margin-bottom: 8px; }
+  ul { list-style: none; }
+  li { border-top: 1px solid var(--linha); }
+  li a { display: block; padding: 14px 0; }
+  @media (min-width: 940px) {
+    .chamada { margin-top: 104px; padding: 88px 0; }
+    .largura { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 96px; }
+    nav { margin: 0; }
+  }
+</style>

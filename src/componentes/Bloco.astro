@@ -1,0 +1,28 @@
+---
+interface Props { titulo: string }
+const { titulo } = Astro.props;
+---
+
+<section class="bloco">
+  <div class="largura">
+    <h2>{titulo}</h2>
+    <div class="conteudo"><slot /></div>
+  </div>
+</section>
+
+<style>
+  .bloco { padding: 56px 0 0; }
+  h2 { font-size: 30px; }
+  .conteudo { margin-top: 16px; }
+  .conteudo :global(p + p), .conteudo :global(ul + p), .conteudo :global(p + ul) { margin-top: 18px; }
+  .conteudo :global(ul) { list-style: none; }
+  .conteudo :global(li) { position: relative; padding: 14px 0 14px 36px; border-top: 1px solid var(--linha); }
+  .conteudo :global(li:last-child) { border-bottom: 1px solid var(--linha); }
+  .conteudo :global(li)::before { content: ''; position: absolute; left: 4px; top: 21px; width: 15px; height: 15px; background: var(--salvia-escura); border-radius: 0 100% 0 100%; }
+  @media (min-width: 940px) {
+    .bloco { padding: 80px 0 0; }
+    .largura { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 48px; }
+    h2 { font-size: 36px; }
+    .conteudo { margin-top: 4px; max-width: 700px; }
+  }
+</style>

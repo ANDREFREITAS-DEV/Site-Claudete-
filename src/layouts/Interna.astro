@@ -1,0 +1,15 @@
+---
+import BarraCelular from '../componentes/BarraCelular.astro';
+import Cabecalho from '../componentes/Cabecalho.astro';
+import Rodape from '../componentes/Rodape.astro';
+import Base from './Base.astro';
+interface Props { titulo: string; descricao: string }
+const { titulo, descricao } = Astro.props;
+---
+
+<Base titulo={titulo} descricao={descricao}>
+  <Cabecalho />
+  <main><slot /></main>
+  <Rodape />
+  <BarraCelular />
+</Base>

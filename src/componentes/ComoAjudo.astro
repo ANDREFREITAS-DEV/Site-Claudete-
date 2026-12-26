@@ -1,16 +1,12 @@
 ---
-const temas = [
-  { nome: 'Ansiedade', texto: 'Quando a cabeça não desliga, o sono fica leve e tudo parece urgente. Na terapia, você olha com calma para o que dispara a ansiedade e encontra outras formas de responder a ela.' },
-  { nome: 'Terapia de casal', texto: 'Quando a conversa vira sempre a mesma briga, ou vira silêncio. As sessões abrem espaço para os dois falarem, se escutarem e decidirem juntos os próximos passos.' },
-  { nome: 'Alta performance', texto: 'Quando a cobrança por resultado começa a custar caro. O trabalho é ganhar clareza para decidir e cuidar dos seus objetivos sem deixar você de lado.' },
-];
+import { temas } from '../temas';
 ---
 
 <section class="ajudo" id="como-ajudo">
   <div class="largura">
     <h2>Como posso ajudar</h2>
     <div>
-      {temas.map((tema) => <article><h3>{tema.nome}</h3><p>{tema.texto}</p></article>)}
+      {temas.map((tema) => <article><h3>{tema.nome}</h3><div><p>{tema.texto}</p><a href={tema.endereco}>{tema.chamada}</a></div></article>)}
       <p class="outro">Não se encontrou em nenhum destes? Mande uma mensagem mesmo assim. O primeiro contato serve para isso.</p>
     </div>
   </div>
@@ -22,6 +18,7 @@ const temas = [
   h2 { margin-bottom: 28px; }
   h3 { font-size: 28px; }
   p { margin-top: 10px; max-width: 620px; }
+  article a { display: inline-block; margin-top: 8px; padding: 8px 0; font-weight: 700; }
   .outro { margin: 0; padding-top: 28px; border-top: 1px solid var(--linha); color: var(--suave); max-width: none; }
   @media (min-width: 940px) {
     .ajudo { padding: 112px 0; }

@@ -1,0 +1,39 @@
+---
+import Bloco from '../../componentes/Bloco.astro';
+import Chamada from '../../componentes/Chamada.astro';
+import DesenhoNovelo from '../../componentes/DesenhoNovelo.astro';
+import TopoInterno from '../../componentes/TopoInterno.astro';
+import { dados } from '../../dados';
+import Interna from '../../layouts/Interna.astro';
+---
+
+<Interna
+  titulo={`Terapia para ansiedade em ${dados.cidade} e online | ${dados.nome}`}
+  descricao={`Preocupação que não passa, sono leve, corpo tenso. Terapia para ansiedade com ${dados.nome}, presencial em ${dados.cidade} e online.`}
+>
+  <TopoInterno titulo="Terapia para ansiedade" apoio="Para quem está cansado de viver no modo alerta e quer entender o que está por trás disso."><DesenhoNovelo /></TopoInterno>
+
+  <Bloco titulo="Como ela aparece no dia a dia">
+    <p>Sentir ansiedade antes de uma prova ou de uma conversa difícil faz parte da vida. Vale olhar com mais atenção quando ela fica, mesmo sem motivo claro:</p>
+    <ul>
+      <li>A cabeça repassa a mesma preocupação várias vezes.</li>
+      <li>O sono demora a vir ou não descansa.</li>
+      <li>O corpo responde: aperto no peito, coração acelerado, tensão nos ombros.</li>
+      <li>Você adia coisas simples ou evita lugares e pessoas.</li>
+      <li>Fica difícil se concentrar ou aproveitar um momento bom.</li>
+    </ul>
+    <p>Esta lista serve para você se observar. Ela não é um diagnóstico.</p>
+  </Bloco>
+
+  <Bloco titulo="Como é o trabalho na terapia">
+    <p>A conversa começa pelo que está mais difícil agora. Aos poucos, você percebe em que situações a ansiedade cresce, o que ela tenta proteger e o que você costuma fazer quando ela chega.</p>
+    <p>Com isso mais claro, dá para experimentar outras respostas no dia a dia e trazer para a sessão o que funcionou e o que não funcionou. O ritmo é o seu.</p>
+  </Bloco>
+
+  <Bloco titulo="Quando procurar também um médico">
+    <p>Se os sintomas no corpo são fortes, novos ou assustam, procure um médico para investigar. A terapia caminha junto com o tratamento médico e não substitui nenhum remédio.</p>
+    <p>Se você está em crise ou pensando em se machucar, ligue <a href="tel:188">188</a>, o CVV. É grátis e funciona 24 horas.</p>
+  </Bloco>
+
+  <Chamada titulo="Quer conversar sobre isso?" apoio="Uma mensagem basta. Você não precisa explicar tudo de uma vez." />
+</Interna>

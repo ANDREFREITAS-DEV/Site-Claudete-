@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets';
+import Bloco from '../../componentes/Bloco.astro';
+import Chamada from '../../componentes/Chamada.astro';
+import Dado from '../../componentes/Dado.astro';
+import TopoInterno from '../../componentes/TopoInterno.astro';
+import { dados } from '../../dados';
+import foto from '../../fotos/claudete.png';
+import Interna from '../../layouts/Interna.astro';
+---
+
+<Interna
+  titulo={`Sobre ${dados.nome}, terapeuta em ${dados.cidade}`}
+  descricao={`Conheça ${dados.nome}, terapeuta em ${dados.cidade} e online: como trabalha, o que esperar das sessões e o que ela acredita.`}
+>
+  <TopoInterno titulo={`Sou ${dados.nome}`} apoio="Terapeuta focada no cuidado emocional e no desenvolvimento humano.">
+    <Image src={foto} alt={`${dados.nome}, terapeuta`} widths={[420, 640, 960]} sizes="(min-width: 940px) 540px, 100vw" format="webp" quality={80} loading="eager" class="retrato" />
+  </TopoInterno>
+
+  <Bloco titulo="Minha história">
+    <p><Dado campo="historia" /></p>
+  </Bloco>
+
+  <Bloco titulo="Como eu trabalho">
+    <p>Meu trabalho é ajudar pessoas a se reconectarem consigo mesmas e atravessarem desafios com mais clareza e leveza.</p>
+    <ul>
+      <li>Escuto antes de sugerir qualquer coisa.</li>
+      <li>Respeito o seu tempo. Você conta o que quiser, quando quiser.</li>
+      <li>O que você me conta fica entre nós, exceto se houver risco à vida de alguém ou se a lei obrigar.</li>
+      <li>Não prometo resultado. Eu me comprometo com o cuidado em cada encontro.</li>
+    </ul>
+  </Bloco>
+
+  <Bloco titulo="Onde me encontrar">
+    <p>Atendo no consultório, na <Dado campo="endereco" />, em {dados.cidade}, e também <a href="/atendimento-online/">online</a>.</p>
+    <p><a href={dados.avaliacoes} target="_blank" rel="noopener">Veja as avaliações no Google</a></p>
+  </Bloco>
+
+  <Bloco titulo="O Pausa Interna">
+    <p>Para ampliar esse cuidado no dia a dia, desenvolvi o <a href={dados.aplicativo} target="_blank" rel="noopener">Pausa Interna</a>, um aplicativo gratuito de reflexão e presença. Ele não substitui a terapia.</p>
+  </Bloco>
+
+  <Chamada titulo="Vamos conversar?" apoio="Mande uma mensagem e pergunte o que quiser antes de marcar." />
+</Interna>
+
+<style is:global>
+  .desenho .retrato { height: 380px !important; object-fit: cover; object-position: 50% 24%; }
+  @media (min-width: 940px) { .desenho .retrato { height: 480px !important; } }
+</style>

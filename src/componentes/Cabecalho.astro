@@ -2,24 +2,25 @@
 import { dados } from '../dados';
 import BotaoWhatsapp from './BotaoWhatsapp.astro';
 import Logo from './Logo.astro';
-const itens = [['#como-ajudo', 'Como posso ajudar'], ['#como-funciona', 'Como funciona'], ['#sobre', 'Sobre'], ['#duvidas', 'Dúvidas']];
+const itens = [['/#como-ajudo', 'Como posso ajudar'], ['/#como-funciona', 'Como funciona'], ['/sobre/', 'Sobre'], ['/#duvidas', 'Dúvidas']];
+const aqui = Astro.url.pathname;
 ---
 
 <header class="topo">
   <div class="largura">
-    <a class="marca" href="#inicio">
+    <a class="marca" href="/">
       <Logo />
       <span><strong>{dados.nome}</strong><small>{dados.profissao}</small></span>
     </a>
     <nav class="menu-largo" aria-label="Principal">
-      {itens.map(([para, nome]) => <a href={para}>{nome}</a>)}
+      {itens.map(([para, nome]) => <a href={para} aria-current={para === aqui ? 'page' : undefined}>{nome}</a>)}
       <BotaoWhatsapp curto />
     </nav>
     <details class="menu-celular">
       <summary>Menu</summary>
       <nav aria-label="Principal, no celular">
-        {itens.map(([para, nome]) => <a href={para}>{nome}</a>)}
-        <a href="#contato">Contato</a>
+        {itens.map(([para, nome]) => <a href={para} aria-current={para === aqui ? 'page' : undefined}>{nome}</a>)}
+        <a href="/#contato">Contato</a>
       </nav>
     </details>
   </div>
@@ -46,7 +47,7 @@ const itens = [['#como-ajudo', 'Como posso ajudar'], ['#como-funciona', 'Como fu
     .menu-celular { display: none; }
     .menu-largo { display: flex; align-items: center; gap: 20px; font-size: 18px; }
     .menu-largo > a:not(.botao) { white-space: nowrap; padding: 12px 0; color: var(--grafite); text-decoration: none; border-bottom: 2px solid transparent; }
-    .menu-largo > a:not(.botao):hover { border-color: var(--salvia-escura); }
+    .menu-largo > a:not(.botao):hover, .menu-largo > a[aria-current] { border-color: var(--salvia-escura); }
   }
   @media (min-width: 1200px) { .menu-largo { gap: 32px; font-size: 19px; } }
 </style>

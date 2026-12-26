@@ -21,7 +21,9 @@ npm run dev
 | O que | Onde |
 |---|---|
 | Telefone, e-mail, redes, cidade e respostas | `src/dados.ts` |
-| Textos de cada parte da página | `src/componentes/` |
+| Textos da página inicial | `src/componentes/` |
+| Lista de temas (Ansiedade, Casal, Alta performance) | `src/temas.ts` |
+| Textos das outras páginas | `src/pages/`, uma pasta por endereço |
 | Cores e tamanhos de letra | `src/estilos/global.css` |
 | Foto da abertura | `src/fotos/claudete.png` |
 | Ordem das partes na página inicial | `src/pages/index.astro` |

@@ -1,0 +1,43 @@
+---
+import Bloco from '../../componentes/Bloco.astro';
+import Chamada from '../../componentes/Chamada.astro';
+import Dado from '../../componentes/Dado.astro';
+import DesenhoNotebook from '../../componentes/DesenhoNotebook.astro';
+import TopoInterno from '../../componentes/TopoInterno.astro';
+import { dados } from '../../dados';
+import Interna from '../../layouts/Interna.astro';
+---
+
+<Interna
+  titulo={`Terapia online | ${dados.nome}`}
+  descricao={`Sessões de 1 hora por vídeo, de onde você estiver. Veja como funciona a terapia online com ${dados.nome} e como se preparar.`}
+>
+  <TopoInterno titulo="Terapia online" apoio="A mesma conversa, com o mesmo cuidado, de onde você estiver."><DesenhoNotebook /></TopoInterno>
+
+  <Bloco titulo="Como funciona">
+    <p>Você combina o dia e o horário pelo WhatsApp. A sessão dura 1 hora e acontece por vídeo. <Dado campo="plataforma" /></p>
+    <p>O pagamento pode ser por Pix, cartão e outras formas, combinadas antes.</p>
+  </Bloco>
+
+  <Bloco titulo="Para a sessão correr bem">
+    <ul>
+      <li>Escolha um lugar onde ninguém vá ouvir ou interromper. O carro estacionado também serve.</li>
+      <li>Use fone de ouvido. Ele protege a sua privacidade e melhora o som.</li>
+      <li>Carregue o aparelho e teste a internet alguns minutos antes.</li>
+      <li>Silencie as notificações.</li>
+      <li>Deixe água e um lenço por perto.</li>
+    </ul>
+    <p>Se a conexão cair, a gente se fala pelo WhatsApp e retoma.</p>
+  </Bloco>
+
+  <Bloco titulo="Para quem o online faz sentido">
+    <p>Funciona bem para quem mora em outra cidade, viaja, tem a rotina apertada ou se sente mais à vontade em casa.</p>
+    <p>O presencial pode ser melhor para quem não tem um lugar reservado em casa. Você também pode começar de um jeito e mudar depois.</p>
+  </Bloco>
+
+  <Bloco titulo="Menores de 18 anos">
+    <p>O atendimento é a partir dos 14 anos. Quem tem menos de 18 precisa da autorização do responsável, também no online.</p>
+  </Bloco>
+
+  <Chamada titulo="Pronto para marcar?" apoio="Diga que prefere online e quais horários são melhores para você." />
+</Interna>

@@ -3,7 +3,6 @@ import { Image } from 'astro:assets';
 import foto from '../fotos/claudete.png';
 import { dados } from '../dados';
 import BotaoWhatsapp from './BotaoWhatsapp.astro';
-import Dado from './Dado.astro';
 import Ramo from './Ramo.astro';
 ---
 
@@ -12,8 +11,8 @@ import Ramo from './Ramo.astro';
     <div class="texto">
       <h1>Terapia para quem precisa de uma pausa para se entender.</h1>
       <p class="apoio">Sou {dados.nome}, terapeuta. Atendo presencialmente em {dados.cidade} e online.</p>
-      <p class="formacao"><Dado campo="registro" /></p>
-      <div class="acao" data-botao-inicial><BotaoWhatsapp /></div>
+      <p class="detalhe">Sessões de 1 hora, para casais e pessoas a partir de 14 anos.</p>
+      <div class="acao" data-tem-agendar><BotaoWhatsapp /></div>
     </div>
     <div class="retrato">
       <Ramo />
@@ -31,7 +30,7 @@ import Ramo from './Ramo.astro';
   .texto { position: relative; padding-top: 28px; }
   h1 { font-size: 36px; }
   .apoio { margin-top: 16px; font-size: 20px; }
-  .formacao { margin-top: 10px; }
+  .detalhe { margin-top: 10px; }
   .acao { margin-top: 24px; }
   @media (min-width: 940px) {
     .abertura { background: linear-gradient(90deg, var(--creme) 0, var(--creme) 68%, var(--salvia-clara) 68%, var(--salvia-clara) 100%); }

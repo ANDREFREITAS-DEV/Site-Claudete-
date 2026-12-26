@@ -1,0 +1,14 @@
+---
+import TopoInterno from '../componentes/TopoInterno.astro';
+import { dados } from '../dados';
+import Interna from '../layouts/Interna.astro';
+---
+
+<Interna titulo={`Página não encontrada | ${dados.nome}`} descricao="Esta página não existe ou mudou de lugar.">
+  <TopoInterno titulo="Esta página não existe" apoio="O endereço pode ter mudado ou ter sido digitado errado." />
+  <p class="largura volta"><a href="/">Voltar para a página inicial</a></p>
+</Interna>
+
+<style>
+  .volta { padding-top: 40px; padding-bottom: 88px; }
+</style>

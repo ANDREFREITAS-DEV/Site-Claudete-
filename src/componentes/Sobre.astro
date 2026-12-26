@@ -1,6 +1,5 @@
 ---
 import { dados } from '../dados';
-import Dado from './Dado.astro';
 import Logo from './Logo.astro';
 ---
 
@@ -11,7 +10,7 @@ import Logo from './Logo.astro';
       <h2>Sobre a Claudete</h2>
       <p class="destaque">Meu trabalho é ajudar pessoas a se reconectarem consigo mesmas e atravessarem desafios com mais clareza e leveza.</p>
       <p>Sou {dados.nome}, terapeuta focada no cuidado emocional e no desenvolvimento humano.</p>
-      <p><Dado campo="historia" /></p>
+      <p><a href="/sobre/">Conheça a Claudete</a></p>
       <p>Para ampliar esse cuidado no dia a dia, desenvolvi o <a href={dados.aplicativo} target="_blank" rel="noopener">Pausa Interna</a>, um aplicativo de reflexão e presença. Ele não substitui a terapia.</p>
     </div>
   </div>
