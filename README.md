@@ -25,7 +25,8 @@ npm run dev
 | Lista de temas (Ansiedade, Casal, Alta performance) | `src/temas.ts` |
 | Textos das outras páginas | `src/pages/`, uma pasta por endereço |
 | Cores e tamanhos de letra | `src/estilos/global.css` |
-| Foto da abertura | `src/fotos/claudete.png` |
+| Foto dela (abertura e Sobre) | `src/fotos/claudete.png` |
+| Foto do consultório | `src/fotos/consultorio.jpg` |
 | Ordem das partes na página inicial | `src/pages/index.astro` |
 
 A foto é diminuída e convertida na hora de gerar o site. Para trocar, basta substituir o arquivo pelo mesmo nome.
@@ -42,6 +43,8 @@ A foto é diminuída e convertida na hora de gerar o site. Para trocar, basta su
 
 As proteções não aceitam estilo nem script escrito dentro da página, nem arquivos de outros sites. Para usar um serviço de fora, é preciso liberar o endereço dele no `_headers`. Em outra hospedagem, as mesmas regras vão para a configuração dela.
 
-## Ramo visual-novo
+## Publicação
 
-O `vercel.json` deste ramo desliga a publicação automática dele na Vercel. O site no ar continua saindo da `main`.
+O site novo sai pela Cloudflare, a partir da `main`, com o `wrangler.jsonc`. Comando de montagem: `npm run build`. Comando de publicação: `npx wrangler deploy`.
+
+O `vercel.json` desliga a publicação automática na Vercel. A versão antiga continua lá, parada como está, até ser desligada.

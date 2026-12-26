@@ -1,7 +1,8 @@
 ---
+import { Image } from 'astro:assets';
+import consultorio from '../fotos/consultorio.jpg';
 import { cidade, dados, endereco } from '../dados';
 import DesenhoNotebook from './DesenhoNotebook.astro';
-import DesenhoPoltronas from './DesenhoPoltronas.astro';
 ---
 
 <section class="lugares" id="presencial-ou-online">
@@ -9,7 +10,7 @@ import DesenhoPoltronas from './DesenhoPoltronas.astro';
     <h2>Presencial ou online, você escolhe</h2>
     <div class="par">
       <article>
-        <DesenhoPoltronas />
+        <Image src={consultorio} alt="Consultório da Claudete, com sofá terracota, luminária acesa, planta e poltrona" widths={[420, 720]} sizes="(min-width: 940px) 540px, 100vw" format="webp" quality={80} />
         <h3>Presencial, em {cidade}</h3>
         <p>Um tempo só seu, longe das interrupções do dia, com a conversa frente a frente.</p>
         <p>{endereco}</p>
@@ -27,13 +28,13 @@ import DesenhoPoltronas from './DesenhoPoltronas.astro';
 <style>
   .lugares { padding: 72px 0; }
   .par { display: grid; gap: 48px; margin-top: 32px; }
-  .par :global(svg) { display: block; width: 100%; height: auto; border-radius: 28px 110px 28px 110px; }
+  .par :global(svg), .par :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 28px 110px 28px 110px; }
   h3 { margin-top: 24px; font-size: 28px; }
   p { margin-top: 10px; }
   @media (min-width: 940px) {
     .lugares { padding: 112px 0; }
     .par { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; margin-top: 48px; }
-    .par :global(svg) { border-radius: 32px 170px 32px 170px; }
+    .par :global(svg), .par :global(img) { border-radius: 32px 170px 32px 170px; }
     p { max-width: 480px; }
   }
 </style>

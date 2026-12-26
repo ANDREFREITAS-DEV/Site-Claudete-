@@ -1,0 +1,16 @@
+// Configuração da publicação na Cloudflare. Só arquivos prontos, sem código no servidor.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Precisa ser igual ao nome do projeto no painel da Cloudflare.
+  "name": "site-claudete",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "force-trailing-slash"
+  },
+  // Sem endereço provisório: o site só abre ao público quando o domínio for
+  // ligado no painel, em Domains.
+  "workers_dev": false,
+  "preview_urls": false
+}
