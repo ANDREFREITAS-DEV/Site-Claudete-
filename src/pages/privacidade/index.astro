@@ -1,7 +1,7 @@
 ---
 import Bloco from '../../componentes/Bloco.astro';
 import TopoInterno from '../../componentes/TopoInterno.astro';
-import { dados } from '../../dados';
+import { cidade, dados } from '../../dados';
 import Interna from '../../layouts/Interna.astro';
 ---
 
@@ -9,7 +9,7 @@ import Interna from '../../layouts/Interna.astro';
   <TopoInterno titulo="Política de privacidade" apoio="Em resumo: este site não pede cadastro, não tem formulário e não usa cookies." botao={false} />
 
   <Bloco titulo="Quem cuida dos seus dados">
-    <p>{dados.nome}, terapeuta em {dados.cidade}. Para qualquer assunto sobre privacidade, escreva para <a href={`mailto:${dados.email}`}>{dados.email}</a>.</p>
+    <p>{dados.nome}, terapeuta em {cidade}. Para qualquer assunto sobre privacidade, escreva para <a href={`mailto:${dados.email}`}>{dados.email}</a>.</p>
   </Bloco>
 
   <Bloco titulo="Quando você visita o site">

@@ -3,13 +3,13 @@ import Bloco from '../../componentes/Bloco.astro';
 import Chamada from '../../componentes/Chamada.astro';
 import DesenhoPoltronas from '../../componentes/DesenhoPoltronas.astro';
 import TopoInterno from '../../componentes/TopoInterno.astro';
-import { dados } from '../../dados';
+import { cidade, dados } from '../../dados';
 import Interna from '../../layouts/Interna.astro';
 ---
 
 <Interna
-  titulo={`Terapia de casal em ${dados.cidade} e online | ${dados.nome}`}
-  descricao={`Um espaço para os dois falarem e se escutarem. Terapia de casal com ${dados.nome}, presencial em ${dados.cidade} e online.`}
+  titulo={`Terapia de casal em ${dados.municipio} e online | ${dados.nome}`}
+  descricao={`Um espaço para os dois falarem e se escutarem. Terapia de casal com ${dados.nome}, presencial em ${cidade} e online.`}
 >
   <TopoInterno titulo="Terapia de casal" apoio="Um espaço para os dois falarem, se escutarem e decidirem juntos o que vem depois."><DesenhoPoltronas /></TopoInterno>
 

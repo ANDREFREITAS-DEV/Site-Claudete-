@@ -1,8 +1,13 @@
 ---
+import letraTexto from '@fontsource/carlito/files/carlito-latin-400-normal.woff2?url';
+import letraTitulo from '@fontsource-variable/gelasio/files/gelasio-latin-wght-normal.woff2?url';
+import { dados } from '../dados';
 import '../estilos/letras.css';
 import '../estilos/global.css';
-interface Props { titulo: string; descricao: string }
-const { titulo, descricao } = Astro.props;
+interface Props { titulo: string; descricao: string; indexar?: boolean }
+const { titulo, descricao, indexar = true } = Astro.props;
+const endereco = new URL(Astro.url.pathname, Astro.site).href;
+const imagem = new URL('/compartilhar.jpg', Astro.site).href;
 ---
 
 <!doctype html>
@@ -12,8 +17,24 @@ const { titulo, descricao } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titulo}</title>
     <meta name="description" content={descricao} />
+    {indexar ? <link rel="canonical" href={endereco} /> : <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={`${dados.nome}, terapeuta`} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={endereco} />
+    <meta property="og:image" content={imagem} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${dados.nome}, terapeuta em ${dados.municipio} e online`} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#FAF5EC" />
     <link rel="icon" href="/icone.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icone-180.png" />
+    <link rel="preload" href={letraTitulo} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={letraTexto} as="font" type="font/woff2" crossorigin />
+    <slot name="cabeca" />
   </head>
   <body>
     <slot />

@@ -3,13 +3,13 @@ import Bloco from '../../componentes/Bloco.astro';
 import Chamada from '../../componentes/Chamada.astro';
 import DesenhoNovelo from '../../componentes/DesenhoNovelo.astro';
 import TopoInterno from '../../componentes/TopoInterno.astro';
-import { dados } from '../../dados';
+import { cidade, dados } from '../../dados';
 import Interna from '../../layouts/Interna.astro';
 ---
 
 <Interna
-  titulo={`Terapia para ansiedade em ${dados.cidade} e online | ${dados.nome}`}
-  descricao={`Preocupação que não passa, sono leve, corpo tenso. Terapia para ansiedade com ${dados.nome}, presencial em ${dados.cidade} e online.`}
+  titulo={`Terapia para ansiedade em ${dados.municipio} e online | ${dados.nome}`}
+  descricao={`Preocupação que não passa, sono leve, corpo tenso. Terapia para ansiedade com ${dados.nome}, presencial em ${cidade} e online.`}
 >
   <TopoInterno titulo="Terapia para ansiedade" apoio="Para quem está cansado de viver no modo alerta e quer entender o que está por trás disso."><DesenhoNovelo /></TopoInterno>
 

@@ -3,13 +3,13 @@ import BarraCelular from '../componentes/BarraCelular.astro';
 import Cabecalho from '../componentes/Cabecalho.astro';
 import Rodape from '../componentes/Rodape.astro';
 import Base from './Base.astro';
-interface Props { titulo: string; descricao: string }
-const { titulo, descricao } = Astro.props;
+interface Props { titulo: string; descricao: string; indexar?: boolean }
+const { titulo, descricao, indexar } = Astro.props;
 ---
 
-<Base titulo={titulo} descricao={descricao}>
+<Base titulo={titulo} descricao={descricao} indexar={indexar}>
   <Cabecalho />
-  <main><slot /></main>
+  <main id="conteudo" tabindex="-1"><slot /></main>
   <Rodape />
   <BarraCelular />
 </Base>

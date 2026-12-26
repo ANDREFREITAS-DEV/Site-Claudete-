@@ -1,0 +1,31 @@
+---
+// Ficha do consultório para o Google (dados estruturados). Só na página inicial.
+// Não leva nota nem avaliações: o Google não mostra as que o próprio site declara.
+import { dados } from '../dados';
+const site = Astro.site!.href;
+const ficha = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', '@id': `${site}#site`, url: site, name: `${dados.nome}, terapeuta`, inLanguage: 'pt-BR' },
+    {
+      '@type': 'LocalBusiness',
+      '@id': `${site}#consultorio`,
+      name: `${dados.nome} Terapeuta`,
+      url: site,
+      image: new URL('/compartilhar.jpg', site).href,
+      telephone: `+${dados.whatsapp}`,
+      email: dados.email,
+      address: { '@type': 'PostalAddress', streetAddress: dados.rua, addressLocality: dados.municipio, addressRegion: dados.uf, postalCode: dados.cep, addressCountry: 'BR' },
+      openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: dados.horario.abre, closes: dados.horario.fecha },
+      paymentAccepted: 'Cartão de débito, cartão de crédito, Pix',
+      hasMap: dados.perfilGoogle,
+      sameAs: [dados.instagram, dados.facebook],
+      founder: { '@type': 'Person', name: dados.nome, jobTitle: dados.profissao },
+    },
+  ],
+};
+// O "<" vai escapado para nenhum texto conseguir fechar a etiqueta.
+const texto = JSON.stringify(ficha).replaceAll('<', '\\u003c');
+---
+
+<script is:inline type="application/ld+json" set:html={texto} />

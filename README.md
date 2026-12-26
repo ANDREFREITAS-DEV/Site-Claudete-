@@ -30,6 +30,18 @@ npm run dev
 
 A foto é diminuída e convertida na hora de gerar o site. Para trocar, basta substituir o arquivo pelo mesmo nome.
 
+## Google e segurança
+
+| O que | Onde |
+|---|---|
+| Título e descrição de cada página | No começo do arquivo da página |
+| Ficha do consultório para o Google | `src/componentes/FichaGoogle.astro`, com os dados de `src/dados.ts` |
+| Mapa do site | `src/pages/sitemap.xml.ts`. Página nova entra sozinha |
+| Imagem que aparece ao compartilhar | `public/compartilhar.jpg`, 1200 x 630 |
+| Proteções de segurança | `public/_headers`, no formato da Cloudflare |
+
+As proteções não aceitam estilo nem script escrito dentro da página, nem arquivos de outros sites. Para usar um serviço de fora, é preciso liberar o endereço dele no `_headers`. Em outra hospedagem, as mesmas regras vão para a configuração dela.
+
 ## Ramo visual-novo
 
 O `vercel.json` deste ramo desliga a publicação automática dele na Vercel. O site no ar continua saindo da `main`.

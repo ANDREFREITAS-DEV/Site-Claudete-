@@ -4,7 +4,7 @@ import { dados } from '../dados';
 import Interna from '../layouts/Interna.astro';
 ---
 
-<Interna titulo={`Página não encontrada | ${dados.nome}`} descricao="Esta página não existe ou mudou de lugar.">
+<Interna titulo={`Página não encontrada | ${dados.nome}`} descricao="Esta página não existe ou mudou de lugar." indexar={false}>
   <TopoInterno titulo="Esta página não existe" apoio="O endereço pode ter mudado ou ter sido digitado errado." />
   <p class="largura volta"><a href="/">Voltar para a página inicial</a></p>
 </Interna>

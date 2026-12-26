@@ -4,14 +4,14 @@ import Bloco from '../../componentes/Bloco.astro';
 import Chamada from '../../componentes/Chamada.astro';
 import Dado from '../../componentes/Dado.astro';
 import TopoInterno from '../../componentes/TopoInterno.astro';
-import { dados } from '../../dados';
+import { cidade, dados, endereco } from '../../dados';
 import foto from '../../fotos/claudete.png';
 import Interna from '../../layouts/Interna.astro';
 ---
 
 <Interna
-  titulo={`Sobre ${dados.nome}, terapeuta em ${dados.cidade}`}
-  descricao={`Conheça ${dados.nome}, terapeuta em ${dados.cidade} e online: como trabalha, o que esperar das sessões e o que ela acredita.`}
+  titulo={`Sobre ${dados.nome}, terapeuta em ${dados.municipio}`}
+  descricao={`Conheça ${dados.nome}, terapeuta em ${cidade} e online: como trabalha, onde atende e o que você pode esperar das sessões.`}
 >
   <TopoInterno titulo={`Sou ${dados.nome}`} apoio="Terapeuta focada no cuidado emocional e no desenvolvimento humano.">
     <Image src={foto} alt={`${dados.nome}, terapeuta`} widths={[420, 640, 960]} sizes="(min-width: 940px) 540px, 100vw" format="webp" quality={80} loading="eager" class="retrato" />
@@ -32,8 +32,8 @@ import Interna from '../../layouts/Interna.astro';
   </Bloco>
 
   <Bloco titulo="Onde me encontrar">
-    <p>Atendo no consultório, na <Dado campo="endereco" />, em {dados.cidade}, e também <a href="/atendimento-online/">online</a>.</p>
-    <p><a href={dados.avaliacoes} target="_blank" rel="noopener">Veja as avaliações no Google</a></p>
+    <p>Atendo no consultório, na {endereco}, em {cidade}, e também <a href="/atendimento-online/">online</a>.</p>
+    <p><a href={dados.perfilGoogle} target="_blank" rel="noopener">Veja as avaliações no Google</a></p>
   </Bloco>
 
   <Bloco titulo="O Pausa Interna">

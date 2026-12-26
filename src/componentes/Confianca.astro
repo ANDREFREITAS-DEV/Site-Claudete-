@@ -1,13 +1,12 @@
 ---
-import { dados } from '../dados';
-import Dado from './Dado.astro';
+import { cidade, dados, endereco } from '../dados';
 ---
 
 <section class="confianca" aria-label="Informações rápidas">
   <ul class="largura">
-    <li><strong>Consultório em {dados.cidade}</strong><span><Dado campo="endereco" />. Ou online, de onde você estiver.</span></li>
+    <li><strong>Consultório em {cidade}</strong><span>{endereco}. Ou online, de onde você estiver.</span></li>
     <li><strong>Sessões de 1 hora</strong><span>Você combina o dia e o horário pelo WhatsApp.</span></li>
-    <li><strong>Quem já passou por aqui</strong><span><a href={dados.avaliacoes} target="_blank" rel="noopener">Veja as avaliações no Google</a></span></li>
+    <li><strong>Quem já passou por aqui</strong><span><a href={dados.perfilGoogle} target="_blank" rel="noopener">Veja as avaliações no Google</a></span></li>
   </ul>
 </section>
 

@@ -6,6 +6,7 @@ const itens = [['/#como-ajudo', 'Como posso ajudar'], ['/#como-funciona', 'Como 
 const aqui = Astro.url.pathname;
 ---
 
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header class="topo">
   <div class="largura">
     <a class="marca" href="/">
@@ -27,6 +28,8 @@ const aqui = Astro.url.pathname;
 </header>
 
 <style>
+  .pular { position: absolute; left: 20px; top: -80px; z-index: 6; padding: 14px 20px; background: var(--grafite); color: var(--creme); }
+  .pular:focus { top: 12px; }
   .topo { position: sticky; top: 0; z-index: 5; background: var(--creme); border-bottom: 1px solid var(--linha); }
   .topo > div { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 72px; }
   .marca { display: flex; align-items: center; gap: 12px; color: var(--grafite); text-decoration: none; }

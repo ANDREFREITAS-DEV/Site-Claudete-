@@ -1,7 +1,6 @@
 ---
-import { dados } from '../dados';
+import { cidade, dados, endereco } from '../dados';
 import BotaoWhatsapp from './BotaoWhatsapp.astro';
-import Dado from './Dado.astro';
 import Ramo from './Ramo.astro';
 ---
 
@@ -14,8 +13,8 @@ import Ramo from './Ramo.astro';
       <dl>
         <div><dt>WhatsApp</dt><dd>{dados.whatsappVisivel}</dd></div>
         <div><dt>E-mail</dt><dd><a href={`mailto:${dados.email}`}>{dados.email}</a></dd></div>
-        <div><dt>Horário</dt><dd><Dado campo="horario" /></dd></div>
-        <div><dt>Onde</dt><dd><Dado campo="endereco" />, {dados.cidade}, e online</dd></div>
+        <div><dt>Horário</dt><dd>{dados.horario.texto}</dd></div>
+        <div><dt>Onde</dt><dd>{endereco}, {cidade}, e online. <a href={dados.perfilGoogle} target="_blank" rel="noopener">Ver no mapa</a></dd></div>
       </dl>
     </div>
     <Ramo />

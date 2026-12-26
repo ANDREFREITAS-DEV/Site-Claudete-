@@ -12,8 +12,9 @@ const base = {
   profissao: 'Terapeuta',
   whatsapp: '5518996007466',
   whatsappVisivel: '(18) 99600-7466',
-  cidade: 'Andradina (SP)',
-  horario: 'Segunda a sexta, das 8h às 16h30',
+  municipio: 'Andradina',
+  uf: 'SP',
+  horario: { texto: 'Segunda a sexta, das 8h às 16h30', abre: '08:00', fecha: '16:30' },
   plataforma: 'Por WhatsApp, Google Meet ou Zoom.',
   mensagem: 'Olá, Claudete. Vim pelo site e gostaria de saber sobre horários.',
   email: 'claudetesoaressp@gmail.com',
@@ -22,8 +23,10 @@ const base = {
   aplicativo: 'https://pausa-interna.vercel.app/',
 
   historia: null as Texto,
-  endereco: null as Texto,
-  avaliacoes: null as Texto,
+  rua: null as Texto,
+  bairro: null as Texto,
+  cep: null as Texto,
+  perfilGoogle: null as Texto,
 };
 
 export type Campo = keyof typeof base;
@@ -41,4 +44,6 @@ if (!modoPrevia && vazios.length > 0) {
   throw new Error(`Preencha em src/dados.ts antes de publicar: ${vazios.join(', ')}`);
 }
 
+export const cidade = `${dados.municipio} (${dados.uf})`;
+export const endereco = `${dados.rua}, ${dados.bairro}`;
 export const linkWhatsapp = `https://wa.me/${dados.whatsapp}?text=${encodeURIComponent(dados.mensagem)}`;

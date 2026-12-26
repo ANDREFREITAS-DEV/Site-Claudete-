@@ -3,13 +3,13 @@ import Bloco from '../../componentes/Bloco.astro';
 import Chamada from '../../componentes/Chamada.astro';
 import DesenhoCaminho from '../../componentes/DesenhoCaminho.astro';
 import TopoInterno from '../../componentes/TopoInterno.astro';
-import { dados } from '../../dados';
+import { cidade, dados } from '../../dados';
 import Interna from '../../layouts/Interna.astro';
 ---
 
 <Interna
-  titulo={`Terapia de alta performance em ${dados.cidade} e online | ${dados.nome}`}
-  descricao={`Clareza para decidir e fôlego para sustentar seus objetivos. Terapia de alta performance com ${dados.nome}, em ${dados.cidade} e online.`}
+  titulo={`Terapia de alta performance em ${dados.municipio} | ${dados.nome}`}
+  descricao={`Clareza para decidir e fôlego para sustentar seus objetivos. Terapia de alta performance com ${dados.nome}, em ${cidade} e online.`}
 >
   <TopoInterno titulo="Terapia de alta performance" apoio="Para quem entrega muito, se cobra mais ainda e quer continuar sem se perder no caminho."><DesenhoCaminho /></TopoInterno>
 

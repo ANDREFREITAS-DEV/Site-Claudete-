@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import foto from '../fotos/claudete.png';
-import { dados } from '../dados';
+import { cidade, dados } from '../dados';
 import BotaoWhatsapp from './BotaoWhatsapp.astro';
 import Ramo from './Ramo.astro';
 ---
@@ -10,13 +10,13 @@ import Ramo from './Ramo.astro';
   <div class="largura">
     <div class="texto">
       <h1>Terapia para quem precisa de uma pausa para se entender.</h1>
-      <p class="apoio">Sou {dados.nome}, terapeuta. Atendo presencialmente em {dados.cidade} e online.</p>
+      <p class="apoio">Sou {dados.nome}, terapeuta. Atendo presencialmente em {cidade} e online.</p>
       <p class="detalhe">Sessões de 1 hora, para casais e pessoas a partir de 14 anos.</p>
       <div class="acao" data-tem-agendar><BotaoWhatsapp /></div>
     </div>
     <div class="retrato">
       <Ramo />
-      <Image src={foto} alt="Claudete Soares, terapeuta" widths={[420, 640, 960]} sizes="(min-width: 940px) 460px, 100vw" format="webp" quality={80} loading="eager" fetchpriority="high" />
+      <Image src={foto} alt="Claudete Soares, terapeuta" widths={[420, 640, 960]} sizes="(min-width: 940px) 460px, 78vw" format="webp" quality={80} loading="eager" fetchpriority="high" />
     </div>
   </div>
 </section>

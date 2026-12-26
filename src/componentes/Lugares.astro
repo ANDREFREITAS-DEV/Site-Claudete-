@@ -1,6 +1,5 @@
 ---
-import { dados } from '../dados';
-import Dado from './Dado.astro';
+import { cidade, dados, endereco } from '../dados';
 import DesenhoNotebook from './DesenhoNotebook.astro';
 import DesenhoPoltronas from './DesenhoPoltronas.astro';
 ---
@@ -11,15 +10,15 @@ import DesenhoPoltronas from './DesenhoPoltronas.astro';
     <div class="par">
       <article>
         <DesenhoPoltronas />
-        <h3>Presencial, em {dados.cidade}</h3>
+        <h3>Presencial, em {cidade}</h3>
         <p>Um tempo só seu, longe das interrupções do dia, com a conversa frente a frente.</p>
-        <p><Dado campo="endereco" /></p>
+        <p>{endereco}</p>
       </article>
       <article>
         <DesenhoNotebook />
         <h3>Online, de onde você estiver</h3>
         <p>Você só precisa de internet, um fone de ouvido e um canto tranquilo onde possa falar à vontade. <a href="/atendimento-online/">Veja como funciona</a></p>
-        <p><Dado campo="plataforma" /></p>
+        <p>{dados.plataforma}</p>
       </article>
     </div>
   </div>

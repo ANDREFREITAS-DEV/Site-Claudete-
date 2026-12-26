@@ -1,5 +1,5 @@
 ---
-import { dados } from '../dados';
+import { cidade, dados } from '../dados';
 ---
 
 <footer>
@@ -9,7 +9,7 @@ import { dados } from '../dados';
       <p>Este site não atende emergências. Se você está em crise ou pensando em se machucar, ligue <a href="tel:188">188</a>, o CVV: é grátis e funciona 24 horas. Em emergência médica, ligue <a href="tel:192">192</a>, o SAMU.</p>
     </div>
     <div class="base">
-      <p>{dados.nome}, terapeuta em {dados.cidade} e online</p>
+      <p>{dados.nome}, terapeuta em {cidade} e online</p>
       <ul>
         <li><a href={dados.instagram} target="_blank" rel="noopener">Instagram</a></li>
         <li><a href={dados.facebook} target="_blank" rel="noopener">Facebook</a></li>
